@@ -261,7 +261,13 @@ class NimBLEPort final : public BlePort {
     return ok;
   }
 
-  uint32_t chipId() override { return static_cast<uint32_t>(ESP.getEfuseMac()); }
+  uint32_t chipId() override {
+    const uint64_t m = ESP.getEfuseMac();
+    return (static_cast<uint32_t>((m >> 16) & 0xffu) << 24) |
+           (static_cast<uint32_t>((m >> 24) & 0xffu) << 16) |
+           (static_cast<uint32_t>((m >> 32) & 0xffu) << 8) |
+           static_cast<uint32_t>((m >> 40) & 0xffu);
+  }
 
   uint8_t centralCount() override {
     return server_ != nullptr ? server_->getConnectedCount() : 0;

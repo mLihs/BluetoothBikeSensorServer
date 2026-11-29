@@ -73,7 +73,8 @@ class BlePort {
   // Replaces the advertising data with name + the service UUIDs of typeMask.
   // Takes effect at the next advStart(). False if a field did not fit.
   virtual bool advSetData(const char* name, uint8_t typeMask) = 0;
-  // Lower 32 bits of the eFuse MAC (2.x BBSIdentity suffix). Any task.
+  // eFuse MAC bytes 2..5 in MAC order (bytes 0..2 are the Espressif OUI;
+  // 80:b5:4e:f3:35:60 -> 0x4ef33560). Any task.
   virtual uint32_t chipId() = 0;
   virtual uint8_t centralCount() = 0;                // NimBLEServer::getConnectedCount()
   virtual bool advActive() = 0;                      // ble_gap_adv_active()
