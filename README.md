@@ -5,7 +5,7 @@
 **Version**: 3.3.5
 **Platform**: ESP32 (Arduino Core 3.x)
 **Author**: Martin Lihs  
-**Last Updated**: 2026-11-21
+**Last Updated**: 2026-11-29
 
 > **3.0 is a new major version.** The 2.x functions (`BluetoothBikeSensorServer*`, `BikeSensorServer*`), `BLETelemetry` and `HomewindBleIdentity` are gone; there is no compatibility layer. See [CHANGELOG.md](CHANGELOG.md) for the full list.
 
@@ -60,7 +60,7 @@ void loop() {
 }
 ```
 
-`begin()` initializes NimBLE (unless it is already up), creates one client per compiled sensor type and the relay server. Advertising starts on the next `update()` with the name `"<prefix>-<chip id>"`, e.g. `homewind-da4eb580`.
+`begin()` initializes NimBLE (unless it is already up), creates one client per compiled sensor type and the relay server. Advertising starts on the next `update()` with the name `"<prefix>-<chip id>"`. The chip id is eFuse MAC bytes 2–5 in MAC order (bytes 0–2 are the Espressif OUI), e.g. `80:b5:4e:f3:35:60` → `homewind-4ef33560`.
 
 ## Examples
 
@@ -165,7 +165,7 @@ Pairing: with a CSC sensor set up, pair the app's cadence to the relay's CSC ser
 | `void pause()` / `void resume()` | Advertising only; scans, connects and discovery go on. |
 | `void setNamePrefix(const char*)` + `bool refreshAdvertising()` | New prefix (lowercase, `[a-z0-9-]`), applied by the refresh. |
 | `void setAdvertisedTypes(uint8_t typeMask)` + `bool refreshAdvertising()` | 3.2: service UUIDs to advertise, cut to the `begin()` mask; `0` = name only; default all. Applied by the refresh (or the next `begin()`), kept across `end()` + `begin()`. |
-| `void serverName(char* out, size_t len)` | `"<prefix>-<chip id>"`. |
+| `void serverName(char* out, size_t len)` | `"<prefix>-<chip id>"`, chip id = MAC bytes 2–5. |
 | `uint8_t centralCount()` | Connected centrals. |
 
 The server has one service per type in the `begin()` mask: HR `0x2A37`; CSC `0x2A5B` + Feature `0x2A5C`; CPS `0x2A63` + Feature `0x2A65` + Sensor Location `0x2A5D`. Advertising carries the flags, the name and the service UUIDs in 31 bytes, so the prefix may be at most 13 bytes with one advertised type, 11 with two, 9 with three, 17 with none (`"homewind"` fits). If it does not fit, `refreshAdvertising()` returns false and the old name and UUIDs stay on air, while `serverName()` already returns the new one.

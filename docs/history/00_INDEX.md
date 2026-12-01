@@ -1,5 +1,7 @@
 # BluetoothBikeSensorServer Documentation Index
 
+> Archived 2.x notes. The current API is 3.3.5 in [../../README.md](../../README.md) (`BikeSensor.h`). These pages still describe the removed 2.x API.
+
 **Version**: 2.2.21.0
 **Platform**: ESP32 (Arduino Core)  
 **Author**: Martin Lihs  
